@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETS 2100 - ECONOMÍA AXIO</title>
+    <style>
+        :root { --neon: #00d2ff; --aethelis: #00ff41; --bg: #020205; --gema: #ff00ea; --axio: #ffcc00; }
+        body { 
+            background: var(--bg); color: white; font-family: 'Orbitron', sans-serif;
+            margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden;
+        }
+
+        #hud {
+            padding: 10px 20px; border-bottom: 2px solid var(--neon);
+            background: rgba(0,0,0,0.9); display: flex; justify-content: space-between;
+            align-items: center; box-shadow: 0 0 15px var(--neon);
+        }
+
+        .axio-display { color: var(--axio); font-weight: bold; text-shadow: 0 0 5px var(--axio); }
+
+        #viewport {
+            flex-grow: 1; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            background-size: cover; background-position: center; transition: 1s;
+        }
+
+        #dialog-box {
+            background: rgba(0, 5, 10, 0.9); padding: 20px; border-radius: 5px;
+            border: 1px solid var(--neon); max-width: 85%; text-align: center;
+        }
+
+        .controls { padding: 20px; background: #000; display: grid; grid-template-columns: 1fr; gap: 10px; }
+        button { 
+            background: rgba(0, 210, 255, 0.1); border: 1px solid var(--neon); color: var(--neon); 
+            padding: 12px; cursor: pointer; text-transform: uppercase; font-family: 'Orbitron';
+        }
+        button:hover { background: var(--axio); color: black; border-color: white; }
+
+        /* GEMA */
+        .gem {
+            position: fixed; bottom: 80px; right: 20px; width: 40px; height: 60px;
+            background: var(--gema); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            box-shadow: 0 0 20px var(--gema); border: 1px solid white; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="hud">
+    <div style="font-size: 10px;">ID: NU-AJ</div>
+    <div class="axio-display">🪙 <span id="balance">500</span> AXIOS</div>
+    <div id="year-display" style="font-size: 10px;">AÑO 2100</div>
+</div>
+
+<div id="viewport" style="background-image: url('https://images.unsplash.com/photo-1605806616949-1e87b487fc2f?w=800');">
+    <div id="dialog-box">
+        <h2 id="char-name" style="color: var(--axio);">MERCADO DE NEO-TERRA</h2>
+        <p id="main-text">Vendedor: "Bienvenido, inmortal. ¿Buscas algo? Los Axios mueven este mundo."</p>
+    </div>
+</div>
+
+<div class="gem"></div>
+
+<div class="controls" id="btn-group">
+    <button onclick="comprar('Mejora de Gema', 200)">Comprar Mejora (200 Axios)</button>
+    <button onclick="comprar('Mapa de Kaleb', 150)">Comprar Mapa (150 Axios)</button>
+    <button onclick="vender()">Vender Datos de Aethelis (+100 Axios)</button>
+</div>
+
+<script>
+    let axios = 500;
+
+    function comprar(item, precio) {
+        if (axios >= precio) {
+            axios -= precio;
+            document.getElementById("balance").innerText = axios;
+            document.getElementById("main-text").innerText = `Has obtenido: ${item}. Tu gema brilla con más intensidad.`;
+            alert(`Compra exitosa: ${item}`);
+        } else {
+            alert("No tienes suficientes Axios.");
+        }
+    }
+
+    function vender() {
+        axios += 100;
+        document.getElementById("balance").innerText = axios;
+        document.getElementById("main-text").innerText = "Has vendido fragmentos del idioma Aethelis al mercado negro.";
+    }
+</script>
+</body>
+</html>
